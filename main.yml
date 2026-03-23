@@ -1,6 +1,14 @@
 ---
+# Tier 1: The Web Servers
 - name: Configure Web Servers
-  hosts: all
-  become: yes
+  hosts: webservers
+  become: true
   roles:
     - webserver
+
+# Tier 2: The Database Servers
+- name: Configure Database Servers
+  hosts: dbservers
+  become: true
+  roles:
+    - dbserver

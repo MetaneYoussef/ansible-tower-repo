@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
+    <meta charset="UTF-8">
     <title>Automated by AWX</title>
 </head>
 <body style="background-color: #1e1e1e; color: #00ff00; font-family: monospace; text-align: center; margin-top: 10%;">
@@ -8,6 +9,6 @@
     <h2>This server was provisioned with zero human touch.</h2>
     <hr style="width: 50%;">
     <p><strong>Server Hostname:</strong> {{ ansible_hostname }}</p>
-    <p><strong>Server IP Address:</strong> {{ ansible_default_ipv4.address }}</p>
+    <p><strong>Private IP Address:</strong> {{ ansible_enp0s8.ipv4.address | default(ansible_eth1.ipv4.address | default('192.168.56.10')) }}</p>
 </body>
 </html>
