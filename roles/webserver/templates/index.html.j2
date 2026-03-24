@@ -9,6 +9,6 @@
     <h2>This server was provisioned with zero human touch.</h2>
     <hr style="width: 50%;">
     <p><strong>Server Hostname:</strong> {{ ansible_hostname }}</p>
-    <p><strong>Private IP Address:</strong> {{ ansible_enp0s8.ipv4.address | default(ansible_eth1.ipv4.address | default('192.168.56.10')) }}</p>
+    <p><strong>Private IP Address:</strong> {{ ansible_default_ipv4.address }}</p>
 </body>
 </html>
